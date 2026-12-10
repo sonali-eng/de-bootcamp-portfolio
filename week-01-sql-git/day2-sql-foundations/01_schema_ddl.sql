@@ -9,6 +9,27 @@ CREATE TABLE public.employees (
 	CONSTRAINT employees_pkey PRIMARY KEY (employee_id)
 );
 
+INSERT INTO public.employees
+(employee_id, employee_name, department, salary, joining_date, managerid)
+VALUES(1, 'Amit','Engineering',75000.00, '2023-01-15',3);
+INSERT INTO public.employees
+(employee_id, employee_name, department, salary, joining_date, managerid)
+VALUES(2,'Priya','Analytics',65000.00, '2023-03-10',4);
+INSERT INTO public.employees
+(employee_id, employee_name, department, salary, joining_date, managerid)
+VALUES(3, 'Rahul','Engineering',85000.00, '2022-11-20',1);
+INSERT INTO public.employees
+(employee_id, employee_name, department, salary, joining_date, managerid)
+VALUES(4, 'Neha','HR',55000.00, '2024-02-01',5);
+INSERT INTO public.employees
+(employee_id, employee_name, department, salary, joining_date, managerid)
+VALUES(5, 'Vikas','Analytics',70000.00, '2023-07-12',2);
+INSERT INTO public.employees
+(employee_id, employee_name, department, salary, joining_date, managerid)
+VALUES(6, 'Varun','Engineering',90000.00, '2026-01-01',9);
+
+
+
 CREATE TABLE public.departments (
 	department_id int4 NOT NULL,
 	department_name varchar(50) NULL,
