@@ -59,3 +59,69 @@ CREATE TABLE public.daily_sales (
 	sale_amount int4 NULL
 );
 
+INSERT INTO public.departments
+(department_id, department_name)
+VALUES(101, 'Engineering');
+
+INSERT INTO public.departments
+(department_id, department_name)
+VALUES(102, 'Analytics');
+
+INSERT INTO public.departments
+(department_id, department_name)
+VALUES(103, 'HR');
+
+INSERT INTO public.departments
+(department_id, department_name)
+VALUES(104, 'Finance');
+
+INSERT INTO customer VALUES
+(201, 'Ankit Mehta', 'Indore', 'ankit@gmail.com'),
+(202, 'Pooja Shah', 'Mumbai', 'pooja@gmail.com'),
+(203, 'Karan Malhotra', 'Delhi', 'karan@gmail.com'),
+(204, 'Riya Jain', 'Pune', 'riya@gmail.com'),
+(205, 'Vikas Soni', 'Bhopal', 'vikas@gmail.com');
+INSERT INTO orders VALUES
+(301, 201, '2026-01-10', 5000, 'Completed'),
+(302, 202, '2026-01-12', 7500, 'Pending'),
+(303, 201, '2026-02-05', 3000, 'Completed'),
+(304, 203, '2026-02-15', 9000, 'Cancelled'),
+(305, 204, '2026-03-01', 4500, 'Completed'),
+(306, 202, '2026-03-10', 6000, 'Pending'),
+(307, 203, '2026-04-05', 2500, 'Completed'),
+(308, 204, '2026-04-15', 8000, 'Pending');
+
+CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100) NOT NULL,
+    price NUMERIC(10,2)
+);
+
+CREATE TABLE order_items (
+    order_item_id INT PRIMARY KEY,
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    FOREIGN KEY (order_id) REFERENCES orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+
+INSERT INTO products VALUES
+(1, 'Laptop', 50000),
+(2, 'Mobile', 20000),
+(3, 'Keyboard', 1500),
+(4, 'Mouse', 800),
+(5, 'Monitor', 12000);
+
+INSERT INTO order_items VALUES
+(1, 301, 1, 1),
+(2, 301, 3, 2),
+(3, 302, 2, 1),
+(4, 303, 4, 2),
+(5, 304, 5, 1),
+(6, 305, 3, 3),
+(7, 306, 2, 2),
+(8, 307, 1, 1);
+
+
+
