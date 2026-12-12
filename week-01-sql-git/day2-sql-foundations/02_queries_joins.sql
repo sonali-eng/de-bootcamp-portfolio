@@ -50,4 +50,47 @@ join employees m
 on e.managerid =m.employee_id
 where e.salary>m.salary;
 
+/*write a query that joins
+    Customers, Orders, OrderItems, and Products.*/
+SELECT
+    c.customer_name,
+    o.order_id,
+    p.product_name,
+    oi.quantity,
+    p.price
+FROM customer c
+INNER JOIN orders o
+    ON c.customer_id = o.customer_id
+INNER JOIN order_items oi
+    ON o.order_id = oi.order_id
+INNER JOIN products p
+    ON oi.product_id = p.product_id;
+
+/*Use a CASE expression to categorize employees into salary bands such
+    as Low, Medium, and High.*/
+
+SELECT
+    employee_id,
+    employee_name,
+    salary,
+    CASE
+        WHEN salary < 50000 THEN 'Low'
+        WHEN salary <= 90000 THEN 'Medium'
+        ELSE 'High'
+    END AS salary_band
+FROM employees;
+
+/* Find the second-highest salary in the Employees table */
+SELECT DISTINCT salary
+FROM employees
+ORDER BY salary DESC
+OFFSET 1
+LIMIT 1;
+
+/*  Display monthly order revenue. */
+select TO_CHAR(order_date, 'Month YYYY') AS order_month, sum(order_amount)
+from orders
+group by TO_CHAR(order_date, 'Month YYYY')  
+
+
 
